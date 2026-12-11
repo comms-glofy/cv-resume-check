@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/comms-glofy/glofy-assets/refs/heads/main/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -37,6 +37,22 @@
       --soft-fill: rgba(255,255,255,0.03);
       --track: rgba(255,255,255,0.08);
       --error: #ff7a7a;
+      /* Home V3 */
+      --page-bg-solid: #0c0d10;
+      --topbar-bg: rgba(0,0,0,0.55);
+      --hero-glow-1: rgba(150,190,0,0.62);
+      --hero-glow-2: rgba(110,140,0,0.22);
+      --accent-glow: rgba(215,255,47,0.45);
+      --accent-glow-soft: rgba(215,255,47,0.12);
+      --node-box-bg: rgba(12,13,10,0.72);
+      --node-box-border: rgba(215,255,47,0.28);
+      --bento-bg: radial-gradient(120% 90% at 85% 100%, rgba(140,180,0,0.16), transparent 60%), linear-gradient(160deg, #141517 0%, #101112 100%);
+      --bento-border: rgba(215,255,47,0.30);
+      --pill-bg: rgba(255,255,255,0.04);
+      --pill-border: rgba(255,255,255,0.28);
+      --foot-bg: linear-gradient(90deg, rgba(120,155,0,0.55), rgba(90,115,0,0.35));
+      --strip-bg: linear-gradient(180deg, #121315, #0e0f11);
+      --strip-border: rgba(255,255,255,0.22);
     }
 
     html[data-theme="light"] {
@@ -62,6 +78,21 @@
       --soft-fill: rgba(15,16,10,0.025);
       --track: rgba(15,16,10,0.08);
       --error: #c0392b;
+      --page-bg-solid: #eef0e8;
+      --topbar-bg: rgba(255,255,255,0.6);
+      --hero-glow-1: rgba(160,200,20,0.40);
+      --hero-glow-2: rgba(160,200,20,0.12);
+      --accent-glow: rgba(107,143,0,0.18);
+      --accent-glow-soft: rgba(107,143,0,0.10);
+      --node-box-bg: rgba(255,255,255,0.85);
+      --node-box-border: rgba(107,143,0,0.35);
+      --bento-bg: radial-gradient(120% 90% at 85% 100%, rgba(150,190,20,0.10), transparent 60%), #ffffff;
+      --bento-border: rgba(107,143,0,0.30);
+      --pill-bg: rgba(15,16,10,0.03);
+      --pill-border: rgba(15,16,10,0.22);
+      --foot-bg: linear-gradient(90deg, rgba(150,190,20,0.30), rgba(150,190,20,0.14));
+      --strip-bg: #ffffff;
+      --strip-border: rgba(15,16,10,0.14);
     }
 
     * { box-sizing: border-box; }
@@ -69,7 +100,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: "Inter", sans-serif;
+      font-family: "Montserrat", sans-serif;
       background:
         radial-gradient(circle at top left, var(--grad-1), transparent 25%),
         radial-gradient(circle at bottom right, var(--grad-2), transparent 22%),
@@ -79,7 +110,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    body { padding: 24px; }
+    body { padding: 0 24px 24px; overflow-x: hidden; }
 
     .shell { max-width: var(--max); margin: 0 auto; }
 
@@ -87,12 +118,29 @@
 
     /* ---------- Topbar ---------- */
     .topbar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      padding: 20px 0;
       margin-bottom: 20px;
+      z-index: 3;
     }
+
+    /* Full-bleed solid bar behind the topbar */
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(50% - 50vw);
+      background: var(--topbar-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      z-index: -1;
+    }
+
+    .brand { font-size: 1.25rem !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
 
     .brand {
       display: flex;
@@ -273,115 +321,336 @@
       max-width: 620px;
     }
 
-    /* ---------- Home hub ---------- */
+    /* ---------- Home hub (V3 design) ---------- */
     .hub-hero {
-      padding: 36px 4px 34px;
+      position: relative;
+      padding: 56px 0 130px;
+      margin-bottom: 10px;
+      isolation: isolate;
     }
 
-    .tool-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+    /* Full-bleed glow behind the hero */
+    .hub-hero::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      bottom: -60px;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      background: radial-gradient(120% 110% at 100% 0%, var(--hero-glow-1) 0%, var(--hero-glow-2) 38%, transparent 70%);
+      -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+      z-index: -2;
+      pointer-events: none;
     }
 
-    .tool-card {
-      text-align: left;
+    .hub-curve {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hub-curve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+    .hub-curve .curve-line {
+      fill: none;
+      stroke: url(#curveStroke);
+      stroke-width: 1.6;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 0 4px var(--accent-glow));
+    }
+
+    .curve-node {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow-soft), 0 0 14px var(--accent-glow);
+    }
+
+    .curve-node.dim { opacity: 0.3; box-shadow: none; }
+
+    .curve-label {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--node-box-border);
+      background: var(--node-box-bg);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       color: var(--text);
-      padding: 28px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .curve-label::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      height: 18px;
+      border-left: 1px dashed var(--accent);
+      opacity: 0.6;
+    }
+
+    .hub-hero-copy { position: relative; max-width: 1000px; }
+
+    .hub-title {
+      margin: 0 0 22px;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 4.2vw, 3.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .hub-title span { display: block; }
+
+    .hub-title .accent {
+      color: var(--accent);
+      text-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .hub-hero .subtitle {
+      font-weight: 400;
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
+      max-width: 500px;
+      color: var(--text);
+      opacity: 0.88;
+    }
+
+    /* Bento grid */
+    .bento {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 26px;
+    }
+
+    .bento-side { display: grid; gap: 26px; }
+
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      font: inherit;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: 40px;
+      border: 1.5px solid var(--bento-border);
+      background: var(--bento-bg);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      font: inherit;
-      min-height: 340px;
+      padding: 0;
     }
 
-    .tool-card:hover,
-    .tool-card:focus-visible {
-      transform: translateY(-3px);
-      border-color: var(--accent-border);
+    .bento-card:hover,
+    .bento-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow), 0 0 0 1px var(--accent-border), 0 18px 60px var(--accent-glow-soft);
       outline: none;
     }
 
-    .tool-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .tool-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-    }
-
-    .tool-icon svg { width: 24px; height: 24px; }
-
-    .tool-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
+    .bento-kicker {
+      display: block;
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      color: var(--accent);
+      margin-bottom: 14px;
     }
 
-    .tool-card h2 {
-      margin: 6px 0 0;
-      font-size: 1.5rem;
-      letter-spacing: -0.03em;
+    .bento-card .bento-small-kicker { color: var(--muted); font-size: 0.72rem; margin-bottom: 10px; }
+
+    .bento-card h2 {
+      margin: 0 0 14px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
     }
 
-    .tool-card p {
+    .bento-card p {
       margin: 0;
       color: var(--muted);
-      line-height: 1.6;
-      font-size: 0.96rem;
-      flex: 1;
+      font-size: 0.95rem;
+      line-height: 1.5;
     }
 
-    .tool-meta {
+    .bento-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .tool-meta span {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 6px 10px;
+    .bento-pill {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--soft-fill);
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text);
+      white-space: nowrap;
     }
 
-    .tool-cta {
+    .bento-time {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
     }
 
-    .tool-cta svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
-    .tool-card:hover .tool-cta svg { transform: translateX(3px); }
+    .bento-time svg { width: 22px; height: 22px; }
+
+    /* Main (CV) card */
+    .bento-main { padding: 44px 46px 40px; justify-content: space-between; min-height: 100%; }
+
+    .bento-main-top {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 18px;
+      align-items: start;
+      align-content: start;
+    }
+
+    .bento-main-top .bento-art { transform: scale(1.12); transform-origin: center left; }
+
+    .bento-main h2 { font-size: clamp(1.7rem, 2.6vw, 2.35rem); }
+
+    .bento-art { width: 100%; height: auto; display: block; overflow: visible; }
+
+    .bento-cta {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 16px 24px;
+      border-radius: 18px;
+      transition: background 0.2s ease;
+    }
+
+    .bento-main:hover .bento-cta { background: var(--accent-dark); }
+
+    .bento-cta svg, .bento-foot svg { width: 26px; height: 26px; transition: transform 0.2s ease; }
+    .bento-card:hover .bento-cta svg,
+    .bento-card:hover .bento-foot svg { transform: translateX(4px); }
+
+    /* Side cards */
+    .bento-small-body {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 16px;
+      align-items: center;
+      padding: 32px 34px 26px;
+      flex: 1;
+    }
+
+    .bento-small h2 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
+
+    .bento-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 34px;
+      background: var(--foot-bg);
+      border-top: 1px solid var(--bento-border);
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .bento-new {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 12px 26px 12px 28px;
+      border-radius: 0 40px 0 24px;
+      z-index: 2;
+    }
 
     .hub-note {
-      margin: 22px 4px 0;
+      margin: 26px 4px 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       line-height: 1.6;
+    }
+
+    /* Trust strip */
+    .trust-strip {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 34px 26px;
+      border-radius: 40px;
+      border: 1.5px solid var(--strip-border);
+      background: var(--strip-bg);
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .trust-item svg { width: 78px; height: 78px; }
+
+    .trust-item strong {
+      font-weight: 900;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 980px) {
+      .bento { grid-template-columns: 1fr; }
+      .hub-hero { padding: 48px 0 120px; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .hub-hero { padding: 28px 0 70px; }
+      .hub-curve { display: none; }
+      .bento-main { padding: 30px 24px 26px; }
+      .bento-main-top { grid-template-columns: 1fr; }
+      .bento-main-top .bento-art { max-width: 260px; margin: 0 auto; order: -1; transform: none; }
+      .bento-small-body { grid-template-columns: 1fr 96px; padding: 26px 22px 22px; align-items: start; }
+      .bento-foot { padding: 14px 22px; }
+      .bento-card { border-radius: 30px; }
+      .bento-new { border-radius: 0 30px 0 18px; padding: 9px 18px; font-size: 0.8rem; }
+      .trust-strip { border-radius: 30px; padding: 28px 16px; }
+      .trust-item svg { width: 60px; height: 60px; }
     }
 
     /* ---------- CV upload ---------- */
@@ -1117,6 +1386,13 @@
       .footer-inner { grid-template-columns: 1fr; text-align: center; gap: 10px; }
       .footer-left, .footer-center, .footer-right { justify-self: center; }
     }
+
+    /* ---------- V3 harmonization for inner screens ---------- */
+    .card { border-radius: 32px; border-color: var(--bento-border); }
+    h1, .flow-card h2, .result-card h2, .info-header h2, .loading-title, .level-name { font-weight: 900; }
+    .talent-pool-box { border-radius: 40px; border-width: 1.5px; padding: 26px 34px; }
+    .talent-pool-copy strong { font-weight: 900; font-size: 1.2rem; }
+    .talent-pool-box .primary-btn { border-radius: 18px; padding: 16px 26px; font-size: 1.05rem; }
   </style>
 </head>
 
@@ -1124,6 +1400,22 @@
   <!-- Reusable icons -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <filter id="softShadow" x="-60%" y="-60%" width="220%" height="240%" filterUnits="objectBoundingBox">
+        <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity="0.4"/>
+      </filter>
+      <filter id="limeGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4b4f55"/>
+        <stop offset="1" stop-color="#141517"/>
+      </linearGradient>
+      <linearGradient id="metalRim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.5" stop-color="#b9bcc0"/>
+        <stop offset="1" stop-color="#6c7075"/>
+      </linearGradient>
       <symbol id="ico-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
         <path d="M14 3v5h5"/>
@@ -1139,6 +1431,19 @@
       <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 12h14M13 6l6 6-6 6"/>
       </symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 6.5V12l3.5 2"/>
+      </symbol>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.5" stop-color="#c4c7cc"/>
+        <stop offset="1" stop-color="#6f737a"/>
+      </linearGradient>
+      <linearGradient id="metal-dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5a5e64"/>
+        <stop offset="1" stop-color="#16171a"/>
+      </linearGradient>
       <symbol id="ico-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M19 12H5M11 18l-6-6 6-6"/>
       </symbol>
@@ -1198,54 +1503,241 @@
     <!-- =============== HOME / HUB =============== -->
     <section id="home-state" class="state active" data-vertical="home">
       <div class="hub-hero">
-        <div class="eyebrow" data-i18n="hubEyebrow">Free career tools by Glofy</div>
-        <h1 data-i18n="hubTitle">What do you want to check today?</h1>
-        <p class="subtitle" data-i18n="hubSubtitle">Three free tools to understand how your profile reads in a hiring process. Pick one to start and switch between them whenever you like.</p>
+        <!-- Growth trajectory (decorative). The line stretches; nodes and labels keep a fixed size. -->
+        <div class="hub-curve" aria-hidden="true">
+          <svg viewBox="0 0 1200 520" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="curveStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style="stop-color: var(--accent)" stop-opacity="0.05"/>
+                <stop offset="0.45" style="stop-color: var(--accent)" stop-opacity="0.55"/>
+                <stop offset="1" style="stop-color: var(--accent)" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <path class="curve-line" d="M -40 452 C -16 450, 24 447, 103 443 C 182 439, 328 439, 436 426 C 544 413, 652 398, 748 365 C 844 332, 940 290, 1012 226 C 1084 162, 1152 21, 1180 -20"/>
+          </svg>
+          <span class="curve-node dim" style="left:8.58%;top:85.19%"></span>
+          <div class="curve-node" style="left:36.33%;top:81.92%"><span class="curve-label" data-i18n="tabCv">CV Checker</span></div>
+          <div class="curve-node" style="left:62.33%;top:70.19%"><span class="curve-label" data-i18n="tabInterview">Interview</span></div>
+          <div class="curve-node" style="left:84.33%;top:43.46%"><span class="curve-label" data-i18n="tabSeniority">Seniority</span></div>
+        </div>
+
+        <div class="hub-hero-copy">
+          <h1 class="hub-title">
+            <span data-i18n="hubTitleA">What do you want</span>
+            <span class="accent" data-i18n="hubTitleB">to check today?</span>
+          </h1>
+          <p class="subtitle" data-i18n="hubSubtitle">Three free tools to understand how your profile reads in a hiring process. Pick one to start and switch between them whenever you like.</p>
+        </div>
       </div>
 
-      <div class="tool-grid">
-        <button type="button" class="card tool-card" data-go="cv">
-          <div class="tool-card-top">
-            <div class="tool-icon"><svg><use href="#ico-cv"/></svg></div>
+      <div class="bento">
+        <!-- CV Checker (main) -->
+        <button type="button" class="bento-card bento-main" data-go="cv">
+          <div class="bento-main-top">
+            <div>
+              <span class="bento-kicker" data-i18n="tabCv">CV Checker</span>
+              <h2 data-i18n="hubCvTitle">Check your CV</h2>
+              <p data-i18n="hubCvText">Upload your CV/Resume as a PDF and get a positioning score, a readability and impact breakdown, and a checklist of improvements.</p>
+              <div class="bento-meta">
+                <span class="bento-pill" data-i18n="hubCvMeta1">Automated analysis</span>
+                <span class="bento-time"><svg><use href="#ico-clock"/></svg><span data-i18n="hubCvMeta2">~1 min</span></span>
+              </div>
+            </div>
+
+            <svg class="bento-art" viewBox="0 0 320 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="docFill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fbfcf8"/>
+                  <stop offset="1" stop-color="#c9ccc4"/>
+                </linearGradient>
+                <linearGradient id="docEdge" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#e8ff7a"/>
+                  <stop offset="1" stop-color="#9fbf12"/>
+                </linearGradient>
+                <linearGradient id="foldFill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/>
+                  <stop offset="1" stop-color="#b9bcb3"/>
+                </linearGradient>
+                <radialGradient id="ringHole" cx="0.4" cy="0.35" r="0.8">
+                  <stop offset="0" stop-color="#2b2e33"/>
+                  <stop offset="1" stop-color="#0d0e10"/>
+                </radialGradient>
+              </defs>
+              <g filter="url(#softShadow)">
+                <path d="M30 22 h150 l52 52 v188 a18 18 0 0 1 -18 18 h-184 a18 18 0 0 1 -18 -18 v-222 a18 18 0 0 1 18 -18z" fill="url(#docEdge)" transform="translate(-6 0)"/>
+                <path d="M34 20 h150 l52 52 v188 a18 18 0 0 1 -18 18 h-184 a18 18 0 0 1 -18 -18 v-222 a18 18 0 0 1 18 -18z" fill="url(#docFill)"/>
+                <path d="M184 20 v34 a18 18 0 0 0 18 18 h34z" fill="url(#foldFill)"/>
+              </g>
+              <circle cx="62" cy="70" r="24" fill="#202326"/>
+              <circle cx="62" cy="62" r="8" fill="#d7ff2f"/>
+              <path d="M47 82 a15 13 0 0 1 30 0z" fill="#d7ff2f"/>
+              <rect x="98" y="56" width="74" height="9" rx="4.5" fill="#2a2d31"/>
+              <rect x="98" y="74" width="54" height="9" rx="4.5" fill="#2a2d31"/>
+              <rect x="40" y="122" width="120" height="8" rx="4" fill="#3a3d41"/>
+              <rect x="40" y="146" width="108" height="8" rx="4" fill="#3a3d41"/>
+              <rect x="40" y="170" width="112" height="8" rx="4" fill="#3a3d41"/>
+              <rect x="40" y="194" width="96" height="8" rx="4" fill="#3a3d41"/>
+              <rect x="40" y="218" width="104" height="8" rx="4" fill="#3a3d41"/>
+
+              <g filter="url(#softShadow)">
+                <circle cx="232" cy="208" r="70" fill="#121315"/>
+              </g>
+              <circle cx="232" cy="208" r="52" fill="none" stroke="#2a2d22" stroke-width="12"/>
+              <circle cx="232" cy="208" r="52" fill="none" stroke="#d7ff2f" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="268 327" transform="rotate(-90 232 208)" filter="url(#limeGlow)"/>
+              <circle cx="232" cy="208" r="40" fill="url(#ringHole)"/>
+              <text x="232" y="224" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="44" fill="#f5f7fa">82</text>
+            </svg>
           </div>
-          <h2 data-i18n="hubCvTitle">Check your CV</h2>
-          <p data-i18n="hubCvText">Upload your CV/Resume as a PDF and get a positioning score, a readability and impact breakdown, and a checklist of improvements.</p>
-          <div class="tool-meta">
-            <span data-i18n="hubCvMeta1">Automated analysis</span>
-            <span data-i18n="hubCvMeta2">~1 min</span>
-          </div>
-          <span class="tool-cta"><span data-i18n="hubCvCta">Analyze my CV</span><svg><use href="#ico-arrow"/></svg></span>
+
+          <span class="bento-cta">
+            <span data-i18n="hubCvCta">Analyze my CV</span>
+            <svg><use href="#ico-arrow"/></svg>
+          </span>
         </button>
 
-        <button type="button" class="card tool-card" data-go="interview">
-          <div class="tool-card-top">
-            <div class="tool-icon"><svg><use href="#ico-interview"/></svg></div>
-          </div>
-          <h2 data-i18n="hubInterviewTitle">Practice an interview</h2>
-          <p data-i18n="hubInterviewText">Pick your area, answer typical interview questions and get tips to structure your answers with more clarity.</p>
-          <div class="tool-meta">
-            <span data-i18n="hubInterviewMeta1">No AI · No camera</span>
-            <span data-i18n="hubInterviewMeta2">~10 min</span>
-          </div>
-          <span class="tool-cta"><span data-i18n="hubInterviewCta">Start practicing</span><svg><use href="#ico-arrow"/></svg></span>
-        </button>
+        <div class="bento-side">
+          <!-- Interview -->
+          <button type="button" class="bento-card bento-small" data-go="interview">
+            <div class="bento-small-body">
+              <div>
+                <span class="bento-kicker bento-small-kicker" data-i18n="tabInterview">Interview</span>
+                <h2 data-i18n="hubInterviewTitle">Practice an interview</h2>
+                <p data-i18n="hubInterviewText">Pick your area, answer typical interview questions and get tips to structure your answers with more clarity.</p>
+                <div class="bento-meta">
+                  <span class="bento-pill" data-i18n="hubInterviewMeta1">No AI · No camera</span>
+                  <span class="bento-time"><svg><use href="#ico-clock"/></svg><span data-i18n="hubInterviewMeta2">~10 min</span></span>
+                </div>
+              </div>
 
-        <button type="button" class="card tool-card" data-go="seniority">
-          <div class="tool-card-top">
-            <div class="tool-icon"><svg><use href="#ico-seniority"/></svg></div>
-            <span class="tool-badge" data-i18n="newBadge">New</span>
-          </div>
-          <h2 data-i18n="hubSeniorityTitle">Discover your seniority</h2>
-          <p data-i18n="hubSeniorityText">Answer 13 questions about how you work and see whether your profile today is closer to Junior, Semi Senior or Senior.</p>
-          <div class="tool-meta">
-            <span data-i18n="hubSeniorityMeta1">No AI · Nothing is sent</span>
-            <span data-i18n="hubSeniorityMeta2">~3 min</span>
-          </div>
-          <span class="tool-cta"><span data-i18n="hubSeniorityCta">Take the test</span><svg><use href="#ico-arrow"/></svg></span>
-        </button>
+              <svg class="bento-art" viewBox="0 0 200 170" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bubbleBack" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f4f5f1"/>
+                    <stop offset="1" stop-color="#a9aca4"/>
+                  </linearGradient>
+                  <linearGradient id="bubbleFront" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#3a3e43"/>
+                    <stop offset="1" stop-color="#121315"/>
+                  </linearGradient>
+                </defs>
+                <g filter="url(#softShadow)">
+                  <path d="M84 18 h86 a22 22 0 0 1 22 22 v34 a22 22 0 0 1 -22 22 h-6 l10 22 l-28 -22 h-62 a22 22 0 0 1 -22 -22 v-34 a22 22 0 0 1 22 -22z" fill="url(#bubbleBack)"/>
+                </g>
+                <circle cx="138" cy="46" r="6" fill="#b8dd22"/>
+                <circle cx="156" cy="46" r="6" fill="#b8dd22"/>
+                <circle cx="174" cy="46" r="6" fill="#b8dd22"/>
+                <g filter="url(#softShadow)">
+                  <path d="M32 58 h88 a24 24 0 0 1 24 24 v30 a24 24 0 0 1 -24 24 h-62 l-30 26 l8 -28 a24 24 0 0 1 -28 -22 v-30 a24 24 0 0 1 24 -24z" fill="url(#bubbleFront)" stroke="#d7ff2f" stroke-width="3"/>
+                </g>
+                <circle cx="44" cy="97" r="17" fill="#d7ff2f" filter="url(#limeGlow)"/>
+                <text x="44" y="105" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="23" fill="#111">?</text>
+                <rect x="70" y="86" width="56" height="8" rx="4" fill="#e7e9e4"/>
+                <rect x="70" y="101" width="40" height="8" rx="4" fill="#9ea19a"/>
+              </svg>
+            </div>
+            <span class="bento-foot">
+              <span data-i18n="hubInterviewCta">Start practicing</span>
+              <svg><use href="#ico-arrow"/></svg>
+            </span>
+          </button>
+
+          <!-- Seniority -->
+          <button type="button" class="bento-card bento-small" data-go="seniority">
+            <span class="bento-new" data-i18n="newBadge">New</span>
+            <div class="bento-small-body">
+              <div>
+                <span class="bento-kicker bento-small-kicker" data-i18n="tabSeniority">Seniority</span>
+                <h2 data-i18n="hubSeniorityTitle">Discover your seniority</h2>
+                <p data-i18n="hubSeniorityText">Answer 13 questions about how you work and see whether your profile today is closer to Junior, Semi Senior or Senior.</p>
+                <div class="bento-meta">
+                  <span class="bento-pill" data-i18n="hubSeniorityMeta1">No AI · Nothing is sent</span>
+                  <span class="bento-time"><svg><use href="#ico-clock"/></svg><span data-i18n="hubSeniorityMeta2">~3 min</span></span>
+                </div>
+              </div>
+
+              <svg class="bento-art" viewBox="0 0 200 180" aria-hidden="true">
+                <defs>
+                  <linearGradient id="barDark" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#4a4e53"/>
+                    <stop offset="1" stop-color="#16171a"/>
+                  </linearGradient>
+                  <linearGradient id="barLime" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ecff8c"/>
+                    <stop offset="1" stop-color="#8fb000"/>
+                  </linearGradient>
+                  <linearGradient id="barSilver" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f6f7f4"/>
+                    <stop offset="1" stop-color="#8d9089"/>
+                  </linearGradient>
+                </defs>
+                <rect x="12" y="140" width="176" height="12" rx="6" fill="#2a2c2f"/>
+                <g filter="url(#softShadow)">
+                  <rect x="20" y="104" width="46" height="40" rx="10" fill="url(#barDark)"/>
+                  <rect x="77" y="62" width="46" height="82" rx="10" fill="url(#barLime)"/>
+                  <rect x="134" y="38" width="46" height="106" rx="10" fill="url(#barSilver)"/>
+                </g>
+                <circle cx="100" cy="36" r="17" fill="#1a1c1e" stroke="#d7ff2f" stroke-width="3"/>
+                <path d="M92 36 l6 6 l11 -12" fill="none" stroke="#d7ff2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="10" y="156" width="62" height="20" rx="10" fill="#26282b" stroke="#3a3d41"/>
+                <text x="41" y="170" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="10" fill="#e7e9e4" data-i18n="levelJunior">Junior</text>
+                <rect x="72" y="156" width="56" height="20" rx="10" fill="#d7ff2f"/>
+                <text x="100" y="170" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" fill="#111" data-i18n="levelSemiShort">Semi Sr</text>
+                <rect x="128" y="156" width="62" height="20" rx="10" fill="#26282b" stroke="#3a3d41"/>
+                <text x="159" y="170" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="10" fill="#e7e9e4" data-i18n="levelSenior">Senior</text>
+              </svg>
+            </div>
+            <span class="bento-foot">
+              <span data-i18n="hubSeniorityCta">Take the test</span>
+              <svg><use href="#ico-arrow"/></svg>
+            </span>
+          </button>
+        </div>
       </div>
 
       <p class="hub-note" data-i18n="hubNote">Results from all three tools are indicative and meant to help you improve how you present your profile. Using them does not imply participation in a Glofy hiring process.</p>
+
+      <div class="trust-strip">
+        <div class="trust-item">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="4"/>
+            <path d="M26 41 l10 10 l19 -21" fill="none" stroke="#f2f3f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong data-i18n="trust1">Free to use</strong>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="3"/>
+            <ellipse cx="40" cy="40" rx="14" ry="32" fill="none" stroke="url(#metalRim)" stroke-width="3"/>
+            <path d="M10 30 h60 M10 50 h60 M40 8 v64" stroke="url(#metalRim)" stroke-width="3" fill="none"/>
+            <circle cx="40" cy="8" r="5" fill="url(#metalRim)"/>
+            <circle cx="12" cy="44" r="5" fill="url(#metalRim)"/>
+            <circle cx="68" cy="44" r="5" fill="url(#metalRim)"/>
+            <circle cx="40" cy="72" r="5" fill="url(#metalRim)"/>
+          </svg>
+          <strong data-i18n="trust2">Global mindset</strong>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="18" cy="34" r="8" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="2"/>
+            <path d="M4 60 a14 13 0 0 1 28 0z" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="2"/>
+            <circle cx="62" cy="34" r="8" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="2"/>
+            <path d="M48 60 a14 13 0 0 1 28 0z" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="2"/>
+            <circle cx="40" cy="28" r="11" fill="url(#metalRim)"/>
+            <path d="M20 66 a20 18 0 0 1 40 0z" fill="url(#metalRim)"/>
+          </svg>
+          <strong data-i18n="trust3">Talent focused</strong>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <rect x="6" y="12" width="42" height="34" rx="9" fill="url(#metalDark)" stroke="url(#metalRim)" stroke-width="3"/>
+            <text x="27" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#f2f3f0">EN</text>
+            <rect x="32" y="34" width="42" height="34" rx="9" fill="url(#metalRim)"/>
+            <text x="53" y="58" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#18191b">ES</text>
+          </svg>
+          <strong data-i18n="trust4">English &amp; Spanish</strong>
+        </div>
+      </div>
     </section>
 
     <!-- =============== CV CHECKER =============== -->
@@ -1774,7 +2266,14 @@
         dimImpact: "Scope & impact",
         dimCommunication: "Communication",
         dimLeadership: "Influence & mentoring",
-        dimOwnership: "Judgment & ownership"
+        dimOwnership: "Judgment & ownership",
+        hubTitleA: "What do you want",
+        hubTitleB: "to check today?",
+        levelSemiShort: "Semi Sr",
+        trust1: "Free to use",
+        trust2: "Global mindset",
+        trust3: "Talent focused",
+        trust4: "English & Spanish",
       },
 
       es: {
@@ -1919,7 +2418,14 @@
         dimImpact: "Alcance e impacto",
         dimCommunication: "Comunicación",
         dimLeadership: "Influencia y mentoría",
-        dimOwnership: "Criterio y responsabilidad"
+        dimOwnership: "Criterio y responsabilidad",
+        hubTitleA: "¿Qué querés",
+        hubTitleB: "chequear hoy?",
+        levelSemiShort: "Semi Sr",
+        trust1: "Gratis",
+        trust2: "Mirada global",
+        trust3: "Foco en el talento",
+        trust4: "Inglés y español",
       }
     };
 
